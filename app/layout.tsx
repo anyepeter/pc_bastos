@@ -15,6 +15,12 @@ import { SITE_URL } from '@/lib/site';
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Ownership tags for Google Search Console and Bing Webmaster Tools. Keep
+  // them: removing either one un-verifies the site in that console.
+  verification: {
+    google: 'vqGRp-fShdHFjGA8-mqMgZvOkmxAzMn4aw9lBThzz4k',
+    other: { 'msvalidate.01': 'A8C9495020F192A25CD68B7F02D73D38' },
+  },
 };
 
 export default function PassThroughLayout({ children }: { children: React.ReactNode }) {
