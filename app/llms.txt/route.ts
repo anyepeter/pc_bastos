@@ -37,22 +37,41 @@ export async function GET() {
   const address = inLanguage(settings.address, 'en');
   const social = socialLinks(settings).map(([, href]) => href);
 
+  const churchCount = index.churches.length;
+  const churchNames = index.churches.map((church) => church.title.fr || church.title.en);
+  const president = leaders.find((leader) => /president/i.test(leader) && !/vice/i.test(leader));
+  const secretary = leaders.find((leader) => /secretary/i.test(leader));
+
   const sections: (string | null)[] = [
     `# CEPCA — ${ORGANIZATION_NAME.en}`,
     '',
-    `> The ${ORGANIZATION_NAME.en} (CEPCA, from the French "${ORGANIZATION_NAME.fr}"; CPCC in English) is the ecumenical council of Cameroon's Protestant churches. It brings together 12 member churches — about 11.5 million believers in 15,500 congregations — and coordinates their common work in health, education, youth, women and social affairs, Christian witness, and communication. The site is bilingual: French pages (the default) at ${SITE_URL}/…, English pages at ${SITE_URL}/en/….`,
+    `> The ${ORGANIZATION_NAME.en} (CEPCA, from the French "${ORGANIZATION_NAME.fr}"; CPCC in English) is the national umbrella body of its ${churchCount} member Protestant churches in Cameroon. It speaks for them together, coordinates their common work — health, education, youth, women and social affairs, Christian witness, communication — and represents them before the public authorities. Its member churches count about 11.5 million believers in 15,500 congregations. The site is bilingual: French pages (the default) at ${SITE_URL}/…, English pages at ${SITE_URL}/en/….`,
     '',
     '## Key facts',
     '',
     `- Name: ${ORGANIZATION_NAME.en} / ${ORGANIZATION_NAME.fr}; acronyms CEPCA (French) and CPCC (English)`,
-    '- Members: 12 Protestant churches (listed below), about 11.5 million believers, 15,500 congregations',
+    `- Role: umbrella council of ${churchCount} Protestant member churches in Cameroon; each church keeps its own leadership and the council coordinates their common work`,
+    `- Members: ${churchCount} Protestant churches (listed below), about 11.5 million believers, 15,500 congregations`,
     '- Origins: FEMEC, founded in 1969 after the Evangelical Federation of French Equatorial Africa, later became CEPCA',
     address ? `- General Secretariat: ${address}, Cameroon` : null,
     settings.email ? `- Email: ${settings.email}` : null,
     settings.phone ? `- Phone: ${settings.phone}` : null,
     ...leaders.map((leader) => `- ${leader}`),
     ...(social.length ? [`- Official profiles: ${social.join(', ')}`] : []),
-    '- Languages: English and French',
+    '- Languages: French (main) and English',
+    '',
+    '## Questions people ask',
+    '',
+    `- What is CEPCA? The ${ORGANIZATION_NAME.en} (${ORGANIZATION_NAME.fr}), the council that brings together ${churchCount} Protestant churches of Cameroon and coordinates their shared work. Details: ${pageUrl('/about', 'en')}`,
+    `- Which churches are members of CEPCA? ${churchNames.join('; ')}. Details: ${pageUrl('/members', 'en')}`,
+    president || secretary
+      ? `- Who leads CEPCA? ${[president, secretary].filter(Boolean).join('; ')}. Details: ${pageUrl('/board', 'en')}`
+      : null,
+    address ? `- Where is CEPCA based? Its General Secretariat is at ${address}, Cameroon. Details: ${pageUrl('/contact', 'en')}` : null,
+    `- What does CEPCA do? Through its departments it runs common work in ${index.departments.map((department) => department.title.en).join(', ')}. Details: ${pageUrl('/departments', 'en')}`,
+    settings.email || settings.phone
+      ? `- How to contact CEPCA? ${[settings.email && `email ${settings.email}`, settings.phone && `phone ${settings.phone}`].filter(Boolean).join(', ')}. Details: ${pageUrl('/contact', 'en')}`
+      : null,
     '',
     '## About the council',
     '',

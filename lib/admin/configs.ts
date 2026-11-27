@@ -576,9 +576,9 @@ export const departmentConfig: ResourceConfig = {
       type: 'text',
       name: 'slug',
       label: 'Page address',
-      placeholder: 'health',
+      placeholder: 'departement-de-la-sante-ds',
       description:
-        'The end of the public address — "health" gives /departments/health. Leave blank to build it from the English name.',
+        'The end of the public address, best made from the full French name and acronym — "departement-de-la-sante-ds" gives /departments/departement-de-la-sante-ds. Leave blank to build it from the English name. Changing it later breaks existing links.',
     },
     {
       kind: 'plain',
@@ -813,9 +813,9 @@ export const boardMemberConfig: ResourceConfig = {
       name: 'link',
       label: 'Link',
       format: 'link',
-      placeholder: '/members/mpe',
+      placeholder: '/members/mission-du-plein-evangile-mpe',
       description:
-        'Optional. The page the box opens: a page on this site such as /members/mpe, or a full https:// address.',
+        'Optional. The page the box opens: a page on this site such as /members/mission-du-plein-evangile-mpe, or a full https:// address.',
     },
     {
       kind: 'plain',
