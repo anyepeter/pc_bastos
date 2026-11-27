@@ -4,11 +4,11 @@
 # Sitemap to submit (Google and Bing): https://cepcacameroun.com/sitemap.xml
 # Google Search Console: URL inspection → paste one URL → Request indexing (about 10 a day).
 # Bing Webmaster Tools: URL submission → paste many at once (its page shows your daily quota).
-# Start with the main pages, then member churches and departments.
+# Start with the French main pages, then member churches and departments.
 
 ## Main pages (28)
 
-# English
+# Français (default)
 https://cepcacameroun.com/
 https://cepcacameroun.com/about
 https://cepcacameroun.com/about/history
@@ -24,102 +24,102 @@ https://cepcacameroun.com/announcements
 https://cepcacameroun.com/contact
 https://cepcacameroun.com/give
 
-# Français
-https://cepcacameroun.com/fr
-https://cepcacameroun.com/fr/about
-https://cepcacameroun.com/fr/about/history
-https://cepcacameroun.com/fr/about/mission-vision
-https://cepcacameroun.com/fr/about/structure
-https://cepcacameroun.com/fr/about/general-secretariat
-https://cepcacameroun.com/fr/board
-https://cepcacameroun.com/fr/members
-https://cepcacameroun.com/fr/departments
-https://cepcacameroun.com/fr/events
-https://cepcacameroun.com/fr/news
-https://cepcacameroun.com/fr/announcements
-https://cepcacameroun.com/fr/contact
-https://cepcacameroun.com/fr/give
+# English
+https://cepcacameroun.com/en
+https://cepcacameroun.com/en/about
+https://cepcacameroun.com/en/about/history
+https://cepcacameroun.com/en/about/mission-vision
+https://cepcacameroun.com/en/about/structure
+https://cepcacameroun.com/en/about/general-secretariat
+https://cepcacameroun.com/en/board
+https://cepcacameroun.com/en/members
+https://cepcacameroun.com/en/departments
+https://cepcacameroun.com/en/events
+https://cepcacameroun.com/en/news
+https://cepcacameroun.com/en/announcements
+https://cepcacameroun.com/en/contact
+https://cepcacameroun.com/en/give
 
 ## Member churches (24)
 
-# English
-https://cepcacameroun.com/members/ea
-https://cepcacameroun.com/members/epc
-https://cepcacameroun.com/members/nbc
-https://cepcacameroun.com/members/pcc
-https://cepcacameroun.com/members/uebc
-https://cepcacameroun.com/members/cbc
-https://cepcacameroun.com/members/ueec
-https://cepcacameroun.com/members/epa
-https://cepcacameroun.com/members/eflc
-https://cepcacameroun.com/members/eelc
-https://cepcacameroun.com/members/eec
-https://cepcacameroun.com/members/mpe
+# Français (default)
+https://cepcacameroun.com/members/native-baptist-church-nbc
+https://cepcacameroun.com/members/eglise-anglicane-ea
+https://cepcacameroun.com/members/eglise-presbyterienne-camerounaise-epc
+https://cepcacameroun.com/members/cameroon-baptist-convention-cbc
+https://cepcacameroun.com/members/union-des-eglises-evangeliques-au-cameroun-ueec
+https://cepcacameroun.com/members/presbyterian-church-in-cameroon-pcc
+https://cepcacameroun.com/members/union-des-eglises-baptistes-du-cameroun-uebc
+https://cepcacameroun.com/members/eglise-protestante-africaine-epa
+https://cepcacameroun.com/members/eglise-fraternelle-lutherienne-du-cameroun-eflc
+https://cepcacameroun.com/members/eglise-evangelique-lutherienne-du-cameroun-eelc
+https://cepcacameroun.com/members/eglise-evangelique-du-cameroun-eec
+https://cepcacameroun.com/members/mission-du-plein-evangile-mpe
 
-# Français
-https://cepcacameroun.com/fr/members/ea
-https://cepcacameroun.com/fr/members/epc
-https://cepcacameroun.com/fr/members/nbc
-https://cepcacameroun.com/fr/members/pcc
-https://cepcacameroun.com/fr/members/uebc
-https://cepcacameroun.com/fr/members/cbc
-https://cepcacameroun.com/fr/members/ueec
-https://cepcacameroun.com/fr/members/epa
-https://cepcacameroun.com/fr/members/eflc
-https://cepcacameroun.com/fr/members/eelc
-https://cepcacameroun.com/fr/members/eec
-https://cepcacameroun.com/fr/members/mpe
+# English
+https://cepcacameroun.com/en/members/native-baptist-church-nbc
+https://cepcacameroun.com/en/members/eglise-anglicane-ea
+https://cepcacameroun.com/en/members/eglise-presbyterienne-camerounaise-epc
+https://cepcacameroun.com/en/members/cameroon-baptist-convention-cbc
+https://cepcacameroun.com/en/members/union-des-eglises-evangeliques-au-cameroun-ueec
+https://cepcacameroun.com/en/members/presbyterian-church-in-cameroon-pcc
+https://cepcacameroun.com/en/members/union-des-eglises-baptistes-du-cameroun-uebc
+https://cepcacameroun.com/en/members/eglise-protestante-africaine-epa
+https://cepcacameroun.com/en/members/eglise-fraternelle-lutherienne-du-cameroun-eflc
+https://cepcacameroun.com/en/members/eglise-evangelique-lutherienne-du-cameroun-eelc
+https://cepcacameroun.com/en/members/eglise-evangelique-du-cameroun-eec
+https://cepcacameroun.com/en/members/mission-du-plein-evangile-mpe
 
 ## Departments (16)
 
-# English
-https://cepcacameroun.com/departments/administration-and-finance
-https://cepcacameroun.com/departments/health
-https://cepcacameroun.com/departments/education
-https://cepcacameroun.com/departments/women-and-social-affairs
-https://cepcacameroun.com/departments/christian-witness
-https://cepcacameroun.com/departments/youth
-https://cepcacameroun.com/departments/information-and-communication
-https://cepcacameroun.com/departments/research-and-development
+# Français (default)
+https://cepcacameroun.com/departments/service-administratif-et-financier-saf
+https://cepcacameroun.com/departments/departement-de-la-sante-ds
+https://cepcacameroun.com/departments/departement-de-l-education-oepp
+https://cepcacameroun.com/departments/departement-des-femmes-et-des-affaires-sociales-dfas
+https://cepcacameroun.com/departments/departement-du-temoignage-chretien-dtc
+https://cepcacameroun.com/departments/departement-de-la-jeunesse-dj
+https://cepcacameroun.com/departments/departement-de-l-information-et-de-la-communication-dic
+https://cepcacameroun.com/departments/bureau-de-recherches-et-d-etudes-pour-le-developpement-bured
 
-# Français
-https://cepcacameroun.com/fr/departments/administration-and-finance
-https://cepcacameroun.com/fr/departments/health
-https://cepcacameroun.com/fr/departments/education
-https://cepcacameroun.com/fr/departments/women-and-social-affairs
-https://cepcacameroun.com/fr/departments/christian-witness
-https://cepcacameroun.com/fr/departments/youth
-https://cepcacameroun.com/fr/departments/information-and-communication
-https://cepcacameroun.com/fr/departments/research-and-development
+# English
+https://cepcacameroun.com/en/departments/service-administratif-et-financier-saf
+https://cepcacameroun.com/en/departments/departement-de-la-sante-ds
+https://cepcacameroun.com/en/departments/departement-de-l-education-oepp
+https://cepcacameroun.com/en/departments/departement-des-femmes-et-des-affaires-sociales-dfas
+https://cepcacameroun.com/en/departments/departement-du-temoignage-chretien-dtc
+https://cepcacameroun.com/en/departments/departement-de-la-jeunesse-dj
+https://cepcacameroun.com/en/departments/departement-de-l-information-et-de-la-communication-dic
+https://cepcacameroun.com/en/departments/bureau-de-recherches-et-d-etudes-pour-le-developpement-bured
 
 ## Events (10)
 
-# English
+# Français (default)
 https://cepcacameroun.com/events/closing-of-the-littoral-week-of-protestantism-and-installation-of-the-regional-bureau
 https://cepcacameroun.com/events/general-secretarys-courtesy-visits-in-douala-ahead-of-the-littoral-closing
 https://cepcacameroun.com/events/handover-to-the-new-board-of-the-christian-health-association-of-cameroon-chac
 https://cepcacameroun.com/events/closing-ceremony-of-the-30th-week-of-protestantism-in-cameroon
 https://cepcacameroun.com/events/protestant-sport-walk-in-yaounde-ahead-of-the-closing-of-the-week-of-protestantism
 
-# Français
-https://cepcacameroun.com/fr/events/closing-of-the-littoral-week-of-protestantism-and-installation-of-the-regional-bureau
-https://cepcacameroun.com/fr/events/general-secretarys-courtesy-visits-in-douala-ahead-of-the-littoral-closing
-https://cepcacameroun.com/fr/events/handover-to-the-new-board-of-the-christian-health-association-of-cameroon-chac
-https://cepcacameroun.com/fr/events/closing-ceremony-of-the-30th-week-of-protestantism-in-cameroon
-https://cepcacameroun.com/fr/events/protestant-sport-walk-in-yaounde-ahead-of-the-closing-of-the-week-of-protestantism
+# English
+https://cepcacameroun.com/en/events/closing-of-the-littoral-week-of-protestantism-and-installation-of-the-regional-bureau
+https://cepcacameroun.com/en/events/general-secretarys-courtesy-visits-in-douala-ahead-of-the-littoral-closing
+https://cepcacameroun.com/en/events/handover-to-the-new-board-of-the-christian-health-association-of-cameroon-chac
+https://cepcacameroun.com/en/events/closing-ceremony-of-the-30th-week-of-protestantism-in-cameroon
+https://cepcacameroun.com/en/events/protestant-sport-walk-in-yaounde-ahead-of-the-closing-of-the-week-of-protestantism
 
 ## News (10)
 
-# English
+# Français (default)
 https://cepcacameroun.com/news/new-regional-bureau-installed-as-the-littoral-week-of-protestantism-closes
 https://cepcacameroun.com/news/cepca-delegation-meets-state-authorities-and-church-leaders-in-douala
 https://cepcacameroun.com/news/a-new-chapter-for-christian-healthcare-as-chac-welcomes-its-new-board
 https://cepcacameroun.com/news/cepca-closes-the-30th-week-of-protestantism-with-a-call-for-faith-justice-and-peace
 https://cepcacameroun.com/news/protestants-walk-together-through-yaounde-ahead-of-the-week-of-protestantism-closing
 
-# Français
-https://cepcacameroun.com/fr/news/new-regional-bureau-installed-as-the-littoral-week-of-protestantism-closes
-https://cepcacameroun.com/fr/news/cepca-delegation-meets-state-authorities-and-church-leaders-in-douala
-https://cepcacameroun.com/fr/news/a-new-chapter-for-christian-healthcare-as-chac-welcomes-its-new-board
-https://cepcacameroun.com/fr/news/cepca-closes-the-30th-week-of-protestantism-with-a-call-for-faith-justice-and-peace
-https://cepcacameroun.com/fr/news/protestants-walk-together-through-yaounde-ahead-of-the-week-of-protestantism-closing
+# English
+https://cepcacameroun.com/en/news/new-regional-bureau-installed-as-the-littoral-week-of-protestantism-closes
+https://cepcacameroun.com/en/news/cepca-delegation-meets-state-authorities-and-church-leaders-in-douala
+https://cepcacameroun.com/en/news/a-new-chapter-for-christian-healthcare-as-chac-welcomes-its-new-board
+https://cepcacameroun.com/en/news/cepca-closes-the-30th-week-of-protestantism-with-a-call-for-faith-justice-and-peace
+https://cepcacameroun.com/en/news/protestants-walk-together-through-yaounde-ahead-of-the-week-of-protestantism-closing
