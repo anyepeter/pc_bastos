@@ -1,5 +1,6 @@
 import { revalidatePath } from 'next/cache';
 import { LANGUAGES } from '@/lib/translations';
+import { queueIndexNow } from '@/lib/indexnow';
 
 /**
  * Refresh a public page in both languages after an edit.
@@ -18,4 +19,8 @@ export function revalidatePublicPath(path: string, type?: 'page' | 'layout') {
   }
 
   for (const language of LANGUAGES) revalidatePath(`/${language}${suffix}`, type);
+
+  // A real page changed (or was deleted): tell IndexNow. A whole-layout
+  // refresh (site settings) is not a change to any one page.
+  if (type !== 'layout') queueIndexNow(path);
 }

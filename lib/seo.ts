@@ -21,7 +21,12 @@ import {
  * descriptions are 120–160 characters.
  */
 
-type Copy = { title: string; description: string };
+/**
+ * `title` is the page's short name, also used in breadcrumbs. `searchTitle`,
+ * when set, replaces it in the <title> and share cards: a bare "News" says
+ * nothing in a results page, so the search title says whose news it is.
+ */
+type Copy = { title: string; description: string; searchTitle?: string };
 
 export const PAGE_PATHS = {
   home: '/',
@@ -62,11 +67,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   about: {
     en: {
       title: 'About us',
+      searchTitle: 'About the Council of Protestant Churches of Cameroon',
       description:
         'Who we are: the Council of Protestant Churches of Cameroon — our history since FEMEC in 1969, our mission, our governing bodies and the General Secretariat.',
     },
     fr: {
       title: 'Qui sommes-nous',
+      searchTitle: 'À propos du Conseil des Églises Protestantes du Cameroun',
       description:
         'Le Conseil des Églises Protestantes du Cameroun : notre histoire depuis la FEMEC en 1969, notre mission, nos instances et le Secrétariat général.',
     },
@@ -74,11 +81,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   history: {
     en: {
       title: 'Our history',
+      searchTitle: 'Our history: Protestant unity in Cameroon',
       description:
         "From the Evangelical Federation of French Equatorial Africa to FEMEC in 1969 and today's CEPCA: the story of Protestant unity in Cameroon.",
     },
     fr: {
       title: 'Notre histoire',
+      searchTitle: "Notre histoire : l'unité protestante au Cameroun",
       description:
         "De la Fédération évangélique de l'Afrique-Équatoriale française à la FEMEC en 1969, puis au CEPCA d'aujourd'hui : l'histoire de l'unité protestante au Cameroun.",
     },
@@ -122,11 +131,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   board: {
     en: {
       title: 'Board and organogram',
+      searchTitle: 'Board, leaders and organogram',
       description:
         'The President, Vice-Presidents and General Secretary of the Council of Protestant Churches of Cameroon, and the departments under the General Secretariat.',
     },
     fr: {
       title: 'Bureau et organigramme',
+      searchTitle: 'Bureau, responsables et organigramme',
       description:
         'Le président, les vice-présidents et le secrétaire général du Conseil des Églises Protestantes du Cameroun, et les départements du Secrétariat général.',
     },
@@ -134,11 +145,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   members: {
     en: {
       title: 'Member churches',
+      searchTitle: 'Member churches: Protestant churches of Cameroon',
       description:
         'The 12 Protestant churches of CEPCA — Presbyterian, Baptist, Lutheran, Evangelical, Anglican and Full Gospel — with their leaders, history and regions.',
     },
     fr: {
       title: 'Églises membres',
+      searchTitle: 'Églises membres : les Églises protestantes du Cameroun',
       description:
         'Les 12 Églises protestantes du CEPCA — presbytériennes, baptistes, luthériennes, évangéliques, anglicane, Plein Évangile — leurs responsables, leur histoire.',
     },
@@ -146,11 +159,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   departments: {
     en: {
       title: 'Departments',
+      searchTitle: 'Departments: health, education, youth and more',
       description:
         "CEPCA's departments: health, education, youth, women and social affairs, Christian witness, information and communication, research and development.",
     },
     fr: {
       title: 'Départements',
+      searchTitle: 'Départements : santé, éducation, jeunesse et plus',
       description:
         'Les départements du CEPCA : santé, éducation, jeunesse, femmes et affaires sociales, témoignage chrétien, communication, recherche et développement.',
     },
@@ -158,11 +173,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   events: {
     en: {
       title: 'Events',
+      searchTitle: 'Events of the Protestant churches of Cameroon',
       description:
         'Upcoming and past gatherings of the Council of Protestant Churches of Cameroon — services, the Week of Protestantism, assemblies and visits — with photos.',
     },
     fr: {
       title: 'Événements',
+      searchTitle: 'Événements des Églises protestantes du Cameroun',
       description:
         'Les rassemblements du Conseil des Églises Protestantes du Cameroun, à venir et passés — cultes, Semaine du protestantisme, assemblées, visites — en photos.',
     },
@@ -170,11 +187,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   news: {
     en: {
       title: 'News',
+      searchTitle: 'News from the Protestant churches of Cameroon',
       description:
         'Reports, milestones, appointments and communiqués from the Council of Protestant Churches of Cameroon and its member churches.',
     },
     fr: {
       title: 'Actualités',
+      searchTitle: 'Actualités des Églises protestantes du Cameroun',
       description:
         'Comptes rendus, étapes marquantes, nominations et communiqués du Conseil des Églises Protestantes du Cameroun et de ses Églises membres.',
     },
@@ -182,11 +201,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   announcements: {
     en: {
       title: 'Announcements',
+      searchTitle: 'Announcements from the CEPCA secretariat',
       description:
         'Notices from the CEPCA secretariat: upcoming ceremonies, meetings and calls to the member churches and the faithful across Cameroon.',
     },
     fr: {
       title: 'Annonces',
+      searchTitle: 'Annonces du secrétariat du CEPCA',
       description:
         'Les avis du secrétariat du CEPCA : cérémonies à venir, réunions et appels aux Églises membres et aux fidèles dans tout le Cameroun.',
     },
@@ -194,11 +215,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   blogs: {
     en: {
       title: 'Blog',
+      searchTitle: 'Blog: faith, Christian unity and service',
       description:
         "Reflections from the Council of Protestant Churches of Cameroon on faith, Christian unity and the churches' service to society.",
     },
     fr: {
       title: 'Blog',
+      searchTitle: 'Blog : foi, unité des chrétiens et service',
       description:
         "Réflexions du Conseil des Églises Protestantes du Cameroun sur la foi, l'unité des chrétiens et le service des Églises à la société.",
     },
@@ -206,11 +229,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   workshops: {
     en: {
       title: 'Workshops and training',
+      searchTitle: 'Workshops and training for church leaders',
       description:
         'Training sessions and workshops run by CEPCA for church leaders, staff and members of the Protestant churches of Cameroon.',
     },
     fr: {
       title: 'Ateliers et formations',
+      searchTitle: "Ateliers et formations pour les responsables d'Église",
       description:
         'Les formations et ateliers organisés par le CEPCA pour les responsables, le personnel et les membres des Églises protestantes du Cameroun.',
     },
@@ -218,11 +243,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   charity: {
     en: {
       title: 'Charity programmes',
+      searchTitle: 'Charity programmes in Cameroon',
       description:
         "CEPCA's charitable programmes in health, education and community development across Cameroon, and the people they serve.",
     },
     fr: {
       title: 'Programmes caritatifs',
+      searchTitle: 'Programmes caritatifs au Cameroun',
       description:
         'Les programmes caritatifs du CEPCA en santé, éducation et développement communautaire au Cameroun, et les personnes qu’ils servent.',
     },
@@ -230,21 +257,25 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   sermons: {
     en: {
       title: 'Sermons',
+      searchTitle: "Sermons from Cameroon's Protestant churches",
       description: "Sermons and messages from the spiritual leaders of CEPCA's member churches in Cameroon.",
     },
     fr: {
       title: 'Prédications',
+      searchTitle: 'Prédications des Églises protestantes du Cameroun',
       description: 'Prédications et messages des responsables spirituels des Églises membres du CEPCA au Cameroun.',
     },
   },
   contact: {
     en: {
       title: 'Contact',
+      searchTitle: 'Contact the CEPCA General Secretariat',
       description:
         'Contact the General Secretariat of the Council of Protestant Churches of Cameroon: phone, WhatsApp, email, office hours and directions.',
     },
     fr: {
       title: 'Nous contacter',
+      searchTitle: 'Contacter le Secrétariat général du CEPCA',
       description:
         "Contactez le Secrétariat général du Conseil des Églises Protestantes du Cameroun : téléphone, WhatsApp, e-mail, horaires et plan d'accès.",
     },
@@ -252,11 +283,13 @@ export const PAGE_COPY: Record<PageKey, Record<Language, Copy>> = {
   give: {
     en: {
       title: 'Give',
+      searchTitle: 'Give: support the work of CEPCA in Cameroon',
       description:
         'Support the work of the Council of Protestant Churches of Cameroon: health, education and pastoral care across the country.',
     },
     fr: {
       title: 'Faire un don',
+      searchTitle: "Faire un don : soutenir l'œuvre du CEPCA",
       description:
         "Soutenez l'œuvre du Conseil des Églises Protestantes du Cameroun : santé, éducation et accompagnement pastoral dans tout le pays.",
     },
@@ -397,7 +430,7 @@ export function staticPageMetadata(key: PageKey, language: Language, options: { 
   return pageMetadata({
     language,
     path: PAGE_PATHS[key],
-    title: copy.title,
+    title: copy.searchTitle ?? copy.title,
     description: copy.description,
     absoluteTitle: key === 'home',
     noIndex: options.noIndex,

@@ -42,7 +42,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return pageMetadata({
     language,
     path: `/members/${row.slug}`,
-    title: name,
+    // A church's name reads the same in both languages, so the qualifier is
+    // what keeps /members/x and /fr/members/x from sharing one title.
+    title: `${name} – ${language === 'fr' ? 'Église membre' : 'member church'}`,
     description: plainText(`${lead} ${textIn(row.history, language)}`),
     image: row.images?.[0] || row.logo,
     imageAlt: name,
