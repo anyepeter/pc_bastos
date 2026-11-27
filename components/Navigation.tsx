@@ -28,8 +28,8 @@ interface MenuItem {
 
 const Navigation = ({ scroll = false }: { scroll?: boolean }) => {
   const { t, i18n } = useTranslation();
-  // Compared against the English-form hrefs below, so `/fr/…` is stripped —
-  // otherwise nothing is ever marked current on a French page.
+  // Compared against the unprefixed hrefs below, so `/en/…` is stripped —
+  // otherwise nothing is ever marked current on an English page.
   const pathname = stripLanguage(usePathname() || '/');
   const settings = useSiteSettings();
   const [isMenuOpen, setIsMenuOpen] = useState(false);

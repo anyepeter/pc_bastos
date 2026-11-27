@@ -8,7 +8,7 @@ export const revalidate = 3600;
 
 /**
  * Every public page in both languages. Each entry names its twin in the other
- * language (hreflang), so search engines pair /events with /fr/events.
+ * language (hreflang), so search engines pair /events (French) with /en/events.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const index = await getSiteIndex();

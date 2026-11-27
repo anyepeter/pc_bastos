@@ -15,7 +15,7 @@ const resources = {
 /**
  * One i18next instance per language, each fixed to it for life.
  *
- * The language comes from the address (/fr/… is French), and the server renders
+ * The language comes from the address (/en/… is English, the rest French), and the server renders
  * English and French pages side by side — a single shared instance switched
  * with changeLanguage() would let one request's language leak into another's
  * HTML. I18nProvider hands the right instance to react-i18next through context.

@@ -27,14 +27,15 @@ const groups = [
   ['Blog, workshops and charity', (p) => /^\/(blogs|workshops|charity)\//.test(p)],
 ];
 
-const plain = (url) => new URL(url).pathname.replace(/^\/fr(?=\/|$)/, '') || '/';
+const isEnglish = (url) => /^\/en(\/|$)/.test(new URL(url).pathname);
+const plain = (url) => new URL(url).pathname.replace(/^\/en(?=\/|$)/, '') || '/';
 const sections = groups
   .map(([title, test]) => {
     const inGroup = urls.filter((u) => test(plain(u)));
-    const en = inGroup.filter((u) => !/^\/fr(\/|$)/.test(new URL(u).pathname));
-    const fr = inGroup.filter((u) => /^\/fr(\/|$)/.test(new URL(u).pathname));
+    const fr = inGroup.filter((u) => !isEnglish(u));
+    const en = inGroup.filter(isEnglish);
     if (!inGroup.length) return '';
-    return [`## ${title} (${inGroup.length})`, '', '# English', ...en, '', '# Français', ...fr, ''].join('\n');
+    return [`## ${title} (${inGroup.length})`, '', '# Français (default)', ...fr, '', '# English', ...en, ''].join('\n');
   })
   .filter(Boolean);
 
@@ -48,7 +49,7 @@ writeFileSync(
     `# Sitemap to submit (Google and Bing): ${SITE}/sitemap.xml`,
     '# Google Search Console: URL inspection → paste one URL → Request indexing (about 10 a day).',
     '# Bing Webmaster Tools: URL submission → paste many at once (its page shows your daily quota).',
-    '# Start with the main pages, then member churches and departments.',
+    '# Start with the French main pages, then member churches and departments.',
     '',
     ...sections,
   ].join('\n')

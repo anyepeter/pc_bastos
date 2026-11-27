@@ -40,7 +40,7 @@ export async function GET() {
   const sections: (string | null)[] = [
     `# CEPCA — ${ORGANIZATION_NAME.en}`,
     '',
-    `> The ${ORGANIZATION_NAME.en} (CEPCA, from the French "${ORGANIZATION_NAME.fr}"; CPCC in English) is the ecumenical council of Cameroon's Protestant churches. It brings together 12 member churches — about 11.5 million believers in 15,500 congregations — and coordinates their common work in health, education, youth, women and social affairs, Christian witness, and communication. The site is bilingual: English pages at ${SITE_URL}/…, French pages at ${SITE_URL}/fr/….`,
+    `> The ${ORGANIZATION_NAME.en} (CEPCA, from the French "${ORGANIZATION_NAME.fr}"; CPCC in English) is the ecumenical council of Cameroon's Protestant churches. It brings together 12 member churches — about 11.5 million believers in 15,500 congregations — and coordinates their common work in health, education, youth, women and social affairs, Christian witness, and communication. The site is bilingual: French pages (the default) at ${SITE_URL}/…, English pages at ${SITE_URL}/en/….`,
     '',
     '## Key facts',
     '',

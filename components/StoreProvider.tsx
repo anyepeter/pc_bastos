@@ -14,7 +14,7 @@ import type { Language } from '@/lib/translations';
  * prop and let that component dispatch it (see BlogListClient / BlogDetailClient).
  *
  * `language` comes from the address. RootShell keys this provider by it, so
- * moving between /events and /fr/events builds a fresh store in the new language.
+ * moving between /events and /en/events builds a fresh store in the new language.
  */
 export default function StoreProvider({
   language,

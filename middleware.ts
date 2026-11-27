@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { SESSION_COOKIE, verifySessionToken } from '@/lib/auth/session-token';
-import { LANGUAGE_COOKIE, splitLanguage } from '@/lib/locale-path';
+import { DEFAULT_LANGUAGE, LANGUAGE_COOKIE, PREFIXED_LANGUAGE, splitLanguage } from '@/lib/locale-path';
 
 /**
  * Two jobs, by address:
@@ -9,17 +9,20 @@ import { LANGUAGE_COOKIE, splitLanguage } from '@/lib/locale-path';
  * 1. /admin — first gate on the dashboard (guardDashboard below).
  *
  * 2. Every public page — the language of the address. The pages live in
- *    app/[lang]; English keeps the bare addresses the site always had and
- *    French lives under /fr:
+ *    app/[lang]; French, the council's working language, has the bare
+ *    addresses and English lives under /en:
  *
- *      /events      → rendered from /en/events (a rewrite: the URL stays)
- *      /fr/events   → rendered as is
- *      /en/events   → 308 to /events, so English has one address
+ *      /events      → rendered from /fr/events (a rewrite: the URL stays)
+ *      /en/events   → rendered as is
+ *      /fr/events   → 308 to /events, so French has one address (and the
+ *                     French links from before 2026-11-27, when English was
+ *                     the bare address, keep working)
  *
- *    A reader whose last choice was French (the `lang` cookie, set by the
- *    language switcher or by visiting a /fr page) and who follows a bare
- *    link is sent to the French page. Crawlers carry no cookie, so they see
- *    each language at its own stable address.
+ *    A bare address is sent to its English twin (307) when the reader wants
+ *    English: their last choice (the `lang` cookie, set by the language
+ *    switcher or by visiting an /en page) or, with no choice yet, a device
+ *    set to English (Accept-Language). Crawlers are never steered, so each
+ *    language keeps one stable address in the index.
  */
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -35,32 +38,64 @@ export async function middleware(request: NextRequest) {
 
   const { language, path } = splitLanguage(pathname);
 
-  if (language === 'en') {
+  if (language === DEFAULT_LANGUAGE) {
     const url = request.nextUrl.clone();
     url.pathname = path;
     return NextResponse.redirect(url, 308);
   }
 
-  if (language === 'fr') {
+  if (language === PREFIXED_LANGUAGE) {
     const response = NextResponse.next();
-    if (request.cookies.get(LANGUAGE_COOKIE)?.value !== 'fr') {
-      response.cookies.set(LANGUAGE_COOKIE, 'fr', { path: '/', maxAge: 31536000, sameSite: 'lax' });
+    if (request.cookies.get(LANGUAGE_COOKIE)?.value !== PREFIXED_LANGUAGE) {
+      response.cookies.set(LANGUAGE_COOKIE, PREFIXED_LANGUAGE, { path: '/', maxAge: 31536000, sameSite: 'lax' });
     }
     return response;
   }
 
-  // Only plain page loads follow the cookie; a form post or server action to
-  // an English address must reach it.
+  // Only plain page loads are steered; a form post or server action to a
+  // French address must reach it. The reader's own choice (the cookie) wins;
+  // without one, the device's language decides.
   const isRead = request.method === 'GET' || request.method === 'HEAD';
-  if (isRead && request.cookies.get(LANGUAGE_COOKIE)?.value === 'fr') {
+  const chosen = request.cookies.get(LANGUAGE_COOKIE)?.value;
+  const wantsPrefixed = chosen ? chosen === PREFIXED_LANGUAGE : deviceLanguage(request) === PREFIXED_LANGUAGE;
+  if (isRead && wantsPrefixed) {
     const url = request.nextUrl.clone();
-    url.pathname = path === '/' ? '/fr' : `/fr${path}`;
+    url.pathname = path === '/' ? `/${PREFIXED_LANGUAGE}` : `/${PREFIXED_LANGUAGE}${path}`;
     return NextResponse.redirect(url, 307);
   }
 
   const url = request.nextUrl.clone();
-  url.pathname = path === '/' ? '/en' : `/en${path}`;
+  url.pathname = path === '/' ? `/${DEFAULT_LANGUAGE}` : `/${DEFAULT_LANGUAGE}${path}`;
   return NextResponse.rewrite(url);
+}
+
+/** Search engine, AI and link-preview bots: never redirected by language. */
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|telegram|lighthouse|headless/i;
+
+/**
+ * The device's preferred language between French and English, from
+ * Accept-Language ("en-GB,en;q=0.9,fr;q=0.8" → 'en'), or null when it names
+ * neither, or for a bot. Other languages are skipped, so "de,en;q=0.5" is
+ * English and "de" alone stays on the French default.
+ */
+function deviceLanguage(request: NextRequest): string | null {
+  if (BOT.test(request.headers.get('user-agent') || '')) return null;
+
+  const header = request.headers.get('accept-language');
+  if (!header) return null;
+
+  let best: { language: string; q: number } | null = null;
+  for (const part of header.split(',')) {
+    const [tag, ...params] = part.trim().toLowerCase().split(';');
+    const language = tag.split('-')[0];
+    if (language !== 'en' && language !== 'fr') continue;
+    const qParam = params.find((p) => p.trim().startsWith('q='));
+    const q = qParam ? Number(qParam.trim().slice(2)) : 1;
+    if (!(q > 0)) continue;
+    // Equal weights keep the earlier entry: the header lists preference order.
+    if (!best || q > best.q) best = { language, q };
+  }
+  return best?.language ?? null;
 }
 
 /**

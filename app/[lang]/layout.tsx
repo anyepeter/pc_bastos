@@ -10,7 +10,7 @@ import { SITE_NAME } from '@/lib/site';
 
 /**
  * Root layout of the public site. `lang` is 'en' or 'fr': middleware.ts rewrites
- * an unprefixed address to /en/… internally, and /fr/… arrives as is. Both
+ * an unprefixed address to /fr/… internally, and /en/… arrives as is. Both
  * languages are prerendered.
  */
 export function generateStaticParams() {

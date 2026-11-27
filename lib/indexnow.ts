@@ -20,7 +20,7 @@ const HOST = new URL(SITE_URL).host;
 let pending = new Set<string>();
 
 /**
- * Queue a public page (English form, e.g. '/events/x') for IndexNow, in both
+ * Queue a public page (unprefixed form, e.g. '/events/x') for IndexNow, in both
  * languages. Everything queued in the same request goes out in one call.
  *
  * Only production pings: a preview or local save must not announce URLs, and

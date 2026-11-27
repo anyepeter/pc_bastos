@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { Language } from '@/lib/translations';
 import { LANGUAGES } from '@/lib/translations';
-import { isLanguage, localizePath } from '@/lib/locale-path';
+import { DEFAULT_LANGUAGE, isLanguage, localizePath } from '@/lib/locale-path';
 import { frenchTypography } from '@/lib/french-typography';
 import {
   absoluteUrl,
@@ -303,11 +303,11 @@ export const languageOf = (params: { lang?: string }): Language =>
 /** Absolute URL of `path` (written unprefixed) in `language`. */
 export const pageUrl = (path: string, language: Language) => absoluteUrl(localizePath(path, language));
 
-/** hreflang alternates: each language's address, English as the default. */
+/** hreflang alternates: each language's address, French as the default. */
 export function languageAlternates(path: string): Record<string, string> {
   const languages: Record<string, string> = {};
   for (const language of LANGUAGES) languages[language] = pageUrl(path, language);
-  languages['x-default'] = pageUrl(path, 'en');
+  languages['x-default'] = pageUrl(path, DEFAULT_LANGUAGE);
   return languages;
 }
 
@@ -333,7 +333,7 @@ export function plainText(text: string | null | undefined, max = 160): string {
 
 interface PageMetadataInput {
   language: Language;
-  /** The page's address in its English form, e.g. '/events/some-slug'. */
+  /** The page's address in its unprefixed form, e.g. '/events/some-slug'. */
   path: string;
   title: string;
   description: string;

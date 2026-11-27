@@ -8,9 +8,9 @@ import { localizePath } from '@/lib/locale-path';
 type LinkProps = ComponentProps<typeof NextLink>;
 
 /**
- * next/link that keeps the reader in their language: on a French page,
- * href="/events" points to /fr/events. Write every internal href in its
- * English (unprefixed) form and import Link from here in public pages.
+ * next/link that keeps the reader in their language: on an English page,
+ * href="/events" points to /en/events. Write every internal href in its
+ * unprefixed form and import Link from here in public pages.
  * Dashboard, file and external addresses pass through untouched.
  */
 const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ href, ...props }, ref) {
